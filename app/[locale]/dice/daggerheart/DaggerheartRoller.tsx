@@ -139,8 +139,8 @@ export function DaggerheartRoller() {
         <RollerLayoutControlArea
           className={showDiceWheel ? 'col-span-2' : 'hidden'}
         >
-          {/* Wait for hydration before rendering config-dependent dice wheel */}
-          {hasHydrated && (
+          {/* Mount only while visible: the wheel measures its parent's height on mount, which is 0 inside a display:none container */}
+          {showDiceWheel && (
             <div className="h-full">
               <DiceSelectWheel
                 max={maxQuantity}
