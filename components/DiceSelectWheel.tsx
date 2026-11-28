@@ -221,6 +221,20 @@ export const DiceSelectWheel = ({
     updateHeight()
   }, [windowHeight, lastWindowHeight])
 
+  // Keep height in sync when the parent is resized by layout changes (not just window resizes),
+  // e.g. when the wheel mounts while sibling columns are still reflowing
+  useEffect(() => {
+    const parent = wheelContainerRef.current?.parentElement
+    if (!parent || typeof ResizeObserver === 'undefined') return
+
+    const observer = new ResizeObserver(() => {
+      const newHeight = parent.clientHeight
+      if (newHeight > 0) setHeight(newHeight)
+    })
+    observer.observe(parent)
+    return () => observer.disconnect()
+  }, [])
+
   // Scroll to current selection when it changes externally
   // Ensure we have layout information before initial scroll to `current`
   useLayoutEffect(() => {
